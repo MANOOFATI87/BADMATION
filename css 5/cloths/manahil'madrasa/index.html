@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manahil's Madrasa - Learn Quran Online | Quran Classes for Kids, Beginners & Adults</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f7fdf8;color:#1a3a1a;overflow-x:hidden}
+a{text-decoration:none}
+@keyframes shine-move{0%{left:-120%}100%{left:220%}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes goldGlow{0%,100%{box-shadow:0 0 10px #ffd700}50%{box-shadow:0 0 35px #ffd700,0 0 60px #fff}}
+.shine{position:absolute;top:0;left:-120%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,1),transparent);transform:skewX(-20deg);animation:shine-move 1.8s infinite;pointer-events:none;z-index:10}
+.topbar{background:#0b3d1a;color:white;text-align:center;padding:10px;font-size:14px;font-weight:700}
+.topbar span{color:#ffd700}
+.navbar{background:white;display:flex;justify-content:space-between;align-items:center;padding:16px 35px;position:sticky;top:0;z-index:100;box-shadow:0 5px 20px rgba(0,0,0,0.1);border-bottom:3px solid #ffd700;overflow:hidden}
+.logo{font-weight:900;font-size:26px;color:#0b6e2f}
+.logo span{color:#d4af37}
+.navbar nav a{color:#1a3a1a;margin:0 10px;font-size:15px;font-weight:700}
+.navbar nav a:hover{color:#0b6e2f}
+.btn-nav{background:#0b6e2f;color:white;padding:11px 20px;border-radius:25px;font-weight:900;font-size:14px;position:relative;overflow:hidden;border:none;cursor:pointer}
+.btn-nav-gold{background:#ffd700;color:#0b3d1a;box-shadow:0 0 20px #ffd700;animation:goldGlow 2s infinite}
+.hero{background:linear-gradient(90deg,rgba(255,255,255,0.96) 48%,rgba(11,110,47,0.15)),url('https://images.unsplash.com/photo-1585036156171-384164a8c675?w=1400');background-size:cover;background-position:right;height:620px;display:flex;align-items:center;padding:0 50px;position:relative;overflow:hidden}
+.hero-left{max-width:580px;position:relative;z-index:2;animation:float 3s infinite}
+.hero-left h1{font-size:52px;line-height:1.15;color:#0b3d1a;margin-bottom:14px}
+.hero-left h1 span{color:#0b6e2f}
+.hero-left p{font-size:19px;line-height:1.6;color:#333;margin-bottom:20px}
+.hero-search{background:white;display:flex;padding:8px;border-radius:35px;box-shadow:0 0 35px #ffd700,0 10px 30px rgba(0,0,0,0.15);border:2px solid #ffd700;position:relative;overflow:hidden;max-width:520px}
+.hero-search input{flex:1;border:none;outline:none;padding:14px 18px;font-size:16px}
+.hero-search button{background:#0b6e2f;color:white;border:none;padding:14px 24px;border-radius:30px;font-weight:900;cursor:pointer;position:relative;overflow:hidden;white-space:nowrap}
+.hero-note{margin-top:12px;font-size:14px;color:#555;font-weight:700}
+.hero-note b{color:#0b6e2f}
+.stats{background:#0b3d1a;color:white;display:flex;justify-content:center;gap:50px;padding:28px 20px;flex-wrap:wrap;text-align:center;position:relative;overflow:hidden}
+.stats div b{font-size:32px;color:#ffd700;display:block}
+.stats div span{font-size:14px}
+.section-title{font-size:38px;color:#0b3d1a;margin-bottom:10px;text-align:center}
+.section-title span{color:#d4af37}
+.section-sub{color:#555;font-size:18px;margin-bottom:35px;text-align:center}
+.steps{padding:70px 25px;background:white;text-align:center}
+.steps-grid{display:flex;gap:25px;justify-content:center;flex-wrap:wrap;max-width:1100px;margin:0 auto}
+.step-card{background:#f7fdf8;width:320px;padding:32px;border-radius:22px;border:2px solid #e8f5e9;box-shadow:0 10px 30px rgba(11,110,47,0.12);position:relative;overflow:hidden;transition:.3s}
+.step-card:hover{transform:translateY(-10px);box-shadow:0 0 40px #ffd700}
+.step-num{width:60px;height:60px;background:#0b6e2f;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;margin:0 auto 16px;box-shadow:0 0 25px #ffd700}
+.step-card h3{color:#0b6e2f;font-size:22px;margin-bottom:10px}
+.step-card p{color:#555;font-size:15px;line-height:1.6}
+.about{padding:70px 25px;background:linear-gradient(135deg,#e8f5e9,#fff8e1)}
+.about-flex{display:flex;gap:50px;max-width:1150px;margin:0 auto;align-items:center}
+.about-image,.about-text{flex:1}
+.about-image{position:relative;overflow:hidden;border-radius:25px;box-shadow:0 0 40px #ffd700}
+.about-image img{width:100%;height:460px;object-fit:cover;border-radius:25px;border:6px solid #ffd700;display:block}
+.about-text h2{font-size:40px;color:#0b6e2f;margin-bottom:16px}
+.about-text h2 span{color:#d4af37}
+.about-text p{font-size:17px;line-height:1.7;color:#333;margin-bottom:14px}
+.adv-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.adv-grid div{background:white;padding:16px;border-radius:16px;border:2px solid #ffd700;box-shadow:0 5px 15px rgba(0,0,0,0.08)}
+.adv-grid h4{color:#0b6e2f;margin-bottom:5px;font-size:16px}
+.adv-grid p{font-size:13px;margin:0;color:#555}
+.instructions{padding:70px 25px;background:white}
+.instruct-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1100px;margin:0 auto}
+.instruct-card{background:#f7fdf8;padding:28px;border-radius:22px;border-left:8px solid #0b6e2f;box-shadow:0 10px 30px rgba(11,110,47,0.12);position:relative;overflow:hidden}
+.instruct-card:nth-child(even){border-left-color:#d4af37}
+.instruct-card h3{color:#0b6e2f;font-size:20px;margin-bottom:10px}
+.instruct-card ul{padding-left:18px;color:#333;font-size:15px;line-height:1.8}
+.instruct-card ul li{margin-bottom:6px}
+/* ONE TEACHER */
+.tutors{padding:70px 25px;background:#f7fdf8}
+.teacher-one{max-width:800px;margin:0 auto;background:white;border-radius:28px;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,0.15);border-top:8px solid #ffd700;position:relative;display:flex;gap:0}
+.teacher-one-left{flex:1;background:linear-gradient(135deg,#0b3d1a,#0b6e2f);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px;text-align:center;color:white}
+.teacher-avatar-big{width:160px;height:160px;border-radius:50%;background:#fff8e1;display:flex;align-items:center;justify-content:center;font-size:110px;border:6px solid #ffd700;box-shadow:0 0 40px #ffd700;margin-bottom:15px}
+.teacher-one-right{flex:1.3;padding:32px}
+.teacher-one-right h3{font-size:28px;color:#0b3d1a;margin-bottom:5px}
+.teacher-one-right p{font-size:15px;color:#555;line-height:1.7;margin:8px 0}
+.tutor-badge{background:#e8f5e9;color:#0b6e2f;padding:5px 12px;border-radius:15px;font-size:12px;font-weight:900;display:inline-block}
+.tutor-meta{display:flex;justify-content:space-between;background:#fff8e1;padding:12px;border-radius:12px;margin:14px 0;font-size:13px;font-weight:800}
+.tutor-meta span{color:#0b6e2f}
+.price{font-size:26px!important;font-weight:900!important;color:#0b6e2f!important;margin:8px 0!important}
+.btn-small{background:#0b6e2f;color:white;padding:13px 20px;border-radius:25px;font-size:14px;font-weight:900;border:none;cursor:pointer;position:relative;overflow:hidden;margin:3px}
+.btn-small:hover{transform:scale(1.05)}
+.btn-gold2{background:#ffd700;color:#0b3d1a;box-shadow:0 0 20px #ffd700}
+/* LOCATION */
+.location{padding:70px 25px;background:white}
+.location-flex{display:flex;gap:35px;max-width:1100px;margin:0 auto;align-items:stretch}
+.location-info{flex:1;background:#e8f5e9;padding:32px;border-radius:22px;border-left:8px solid #ffd700}
+.location-info h3{color:#0b6e2f;font-size:26px;margin-bottom:16px}
+.location-info p{color:#333;font-size:16px;line-height:1.7;margin-bottom:12px}
+.location-map{flex:1.2;border-radius:22px;overflow:hidden;border:4px solid #ffd700;box-shadow:0 0 35px #ffd700;min-height:380px}
+.location-map iframe{width:100%;height:100%;min-height:380px;border:0}
+.zoom{padding:70px 25px;background:linear-gradient(135deg,#0b3d1a,#0b6e2f)}
+.zoom-box{max-width:1100px;margin:0 auto;background:white;border-radius:28px;padding:35px;box-shadow:0 0 50px #ffd700;position:relative;overflow:hidden}
+.zoom-box h2{font-size:36px;color:#0b6e2f;text-align:center;margin-bottom:12px}
+.zoom-box p{text-align:center;color:#555;font-size:17px;margin-bottom:25px}
+.zoom-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.zoom-grid div{background:#e8f5e9;padding:22px;border-radius:18px;border:2px solid #ffd700;text-align:center}
+.zoom-grid h3{color:#0b6e2f;margin-bottom:8px}
+.zoom-grid p{font-size:14px;margin:0}
+.zoom-link{background:#0b3d1a;color:white;text-align:center;padding:16px;border-radius:16px;margin-top:20px;font-weight:800}
+.zoom-link span{color:#ffd700}
+.courses{padding:60px 25px;background:white}
+.course-grid{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.course-card{background:#f7fdf8;width:260px;padding:26px;border-radius:20px;text-align:center;border:2px solid #e8f5e9;box-shadow:0 10px 25px rgba(0,0,0,0.08);position:relative;overflow:hidden}
+.course-card:hover{transform:translateY(-8px);box-shadow:0 0 30px #ffd700}
+.course-card h3{color:#0b6e2f;margin:12px 0 8px}
+.course-card p{color:#555;font-size:14px;line-height:1.6}
+.pricing{padding:70px 25px;background:#e8f5e9;text-align:center}
+.price-grid{display:flex;gap:25px;justify-content:center;flex-wrap:wrap}
+.price-card{background:white;width:310px;padding:32px;border-radius:22px;box-shadow:0 15px 35px rgba(11,110,47,0.15);border-top:8px solid #0b6e2f;position:relative;overflow:hidden}
+.price-card.popular{border-top-color:#ffd700;transform:scale(1.05);box-shadow:0 0 40px #ffd700}
+.price-card h3{color:#0b6e2f;font-size:22px}
+.price-card .big{font-size:38px;font-weight:900;color:#0b3d1a;margin:12px 0}
+.price-card p{color:#555;font-size:14px;line-height:1.6;margin-bottom:6px}
+.custom{background:linear-gradient(135deg,#0b3d1a,#0b6e2f,#d4af37);padding:70px 25px;text-align:center;position:relative;overflow:hidden}
+.custom-box{background:white;max-width:900px;margin:0 auto;padding:35px;border-radius:28px;box-shadow:0 0 50px #ffd700;position:relative;z-index:2}
+.custom-box h2{font-size:34px;color:#0b6e2f;margin-bottom:12px}
+.custom-box p{font-size:17px;color:#333;margin-bottom:20px}
+.custom-form{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.custom-form input,.custom-form select{padding:14px;border:2px solid #0b6e2f;border-radius:12px;font-size:15px;flex:1;min-width:180px}
+.custom-form button{background:#25D366;color:white;border:none;padding:15px 30px;border-radius:30px;font-weight:900;font-size:16px;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 0 30px #ffd700}
+.reviews{padding:70px 30px;background:#f7fdf8}
+.review-grid{display:flex;gap:25px;justify-content:center;flex-wrap:wrap}
+.review-card{background:white;width:340px;padding:30px;border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,0.1);text-align:center;border-top:6px solid #0b6e2f;position:relative;overflow:hidden}
+.review-card:hover{box-shadow:0 0 40px #ffd700}
+.review-card p{margin:12px 0;color:#333;font-size:17px}
+.review-card h4{color:#0b6e2f}
+.contact{padding:70px 30px;background:white}
+.contact-flex{display:flex;gap:50px;max-width:1100px;margin:0 auto}
+.contact-form,.contact-info{flex:1}
+.contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:14px;margin-bottom:13px;border:2px solid #0b6e2f;border-radius:12px;font-size:15px}
+.contact-form input:focus{box-shadow:0 0 20px #ffd700;outline:none;border-color:#d4af37}
+.contact-form button{background:#25D366;color:white;border:none;padding:15px 25px;border-radius:30px;cursor:pointer;font-weight:900;width:100%;font-size:17px;position:relative;overflow:hidden;box-shadow:0 0 25px #ffd700}
+.contact-info{background:#e8f5e9;padding:30px;border-radius:20px;border-left:8px solid #ffd700}
+.contact-info h3{color:#0b6e2f;font-size:26px;margin-bottom:14px}
+.contact-info p{margin-bottom:11px;color:#333;font-size:16px}
+footer{background:#0b3d1a;color:white;text-align:center;padding:50px 20px;border-top:6px solid #ffd700;position:relative;overflow:hidden}
+footer h3{color:white;font-size:30px;position:relative;z-index:2}
+footer p{margin:10px 0;position:relative;z-index:2}
+.footer-links a{color:#ffd700;margin:0 8px;position:relative;z-index:2}
+#toast{position:fixed;bottom:25px;right:25px;background:#0b6e2f;color:white;padding:16px 22px;border-radius:15px;font-weight:800;display:none;z-index:999;border:2px solid #ffd700;box-shadow:0 0 30px #ffd700}
+@media(max-width:900px){.hero{padding:0 25px;height:auto;padding-top:40px;padding-bottom:40px}.hero-left h1{font-size:38px}.about-flex{flex-direction:column}.instruct-grid{grid-template-columns:1fr}.zoom-grid{grid-template-columns:1fr}.stats{gap:25px}.teacher-one{flex-direction:column}.location-flex{flex-direction:column}}
+@media(max-width:768px){.navbar{flex-direction:column;gap:12px;text-align:center}.contact-flex{flex-direction:column}.price-card{width:100%;max-width:420px}.adv-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">🌙 <span>30 Minutes FREE Trial on Zoom</span> - With Qaria Manahil Fatima - No Credit Card Required 🌙</div>
+
+<header class="navbar"><div class="shine"></div>
+<div class="logo">📖 MANAHIL'S <span>MADRASA</span></div>
+<nav><a href="#home">Home</a><a href="#about">About Us</a><a href="#instructions">Madrasa Instructions</a><a href="#teacher">Teacher</a><a href="#location">Location</a><a href="#zoom">Zoom Class</a><a href="#courses">Courses</a></nav>
+<button class="btn-nav" onclick="showCart()">Log In</button>
+<button class="btn-nav btn-nav-gold" onclick="document.getElementById('admission').scrollIntoView({behavior:'smooth'})">Sign Up Free <span class="shine"></span></button>
+</header>
+
+<section class="hero" id="home"><div class="shine"></div>
+<div class="hero-left">
+<p style="color:#0b6e2f;font-weight:900;letter-spacing:1px">✨ LEARN QURAN ONLINE ON ZOOM - WITH QARIA MANAHIL FATIMA ✨</p>
+<h1>Learn Quran Online: <span>Quran Classes for Kids, Beginners & Adults</span></h1>
+<p>Online Quran classes for Tajweed, Hifz and Arabic on Zoom. Learn with Qaria Manahil Fatima. No credit card required for Free Trial.</p>
+<div class="hero-search"><div class="shine"></div><input type="text" placeholder="Search: Tajweed, Hifz, Nazra, Qaida..."><button onclick="document.getElementById('teacher').scrollIntoView({behavior:'smooth'})">Meet Your Teacher <span class="shine"></span></button></div>
+<p class="hero-note">✔ <b>Only 1 Teacher - Qaria Manahil Fatima</b> &nbsp; ✔ <b>Zoom Class - Not Browser</b> &nbsp; ✔ <b>Fee Only Rs.50 to Rs.200</b></p>
+</div>
+</section>
+
+<div class="stats"><div class="shine"></div><div><b>5,000+</b><span>Registered Students</span></div><div><b>1</b><span>Expert Teacher</span></div><div><b>25,000+</b><span>Online Quran Classes on Zoom</span></div><div><b>4.9 ⭐</b><span>Parent Rating</span></div></div>
+
+<!-- ABOUT US - WEB ADVANTAGES -->
+<section class="about" id="about">
+<div class="about-flex">
+<div class="about-image"><div class="shine"></div><img src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=900"></div>
+<div class="about-text">
+<h2>About Us - <span>Advantages Of This Website</span></h2>
+<p><b>Manahil's Madrasa</b> is an online Quran learning website by <b>Qaria Manahil Fatima</b>. Students from Pakistan, UK, USA, Canada, Australia and UAE can learn Quran from home on Zoom. Our website makes admission and learning very easy.</p>
+<p>Here are the advantages of learning with our website:</p>
+<div class="adv-grid">
+<div><h4>✅ 1. Learn From Home</h4><p>No need to travel. Learn Quran safely from home on Zoom.</p></div>
+<div><h4>✅ 2. One-to-One Classes</h4><p>Every student learns directly with Qaria Manahil Fatima. Full attention.</p></div>
+<div><h4>✅ 3. One Expert Teacher</h4><p>Only one trusted teacher - Qaria Manahil Fatima in Hijab / Dupatta.</p></div>
+<div><h4>✅ 4. Flexible Timing</h4><p>Choose your own time. Morning, afternoon or evening - your time zone.</p></div>
+<div><h4>✅ 5. Low Fee - Rs.50 to Rs.200</h4><p>Very affordable fee. No hidden charges. 30 minutes free trial.</p></div>
+<div><h4>✅ 6. Parental Monitoring</h4><p>Parents can join Zoom class and check progress every month.</p></div>
+<div><h4>✅ 7. Easy Admission</h4><p>Fill the form, get a Zoom link, start your free trial class.</p></div>
+<div><h4>✅ 8. All Levels - Kids to Adults</h4><p>From Noorani Qaida to Advance Tajweed and Hifz - for everyone.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MADRASA INSTRUCTIONS -->
+<section class="instructions" id="instructions">
+<h2 class="section-title">Madrasa <span>Instructions</span></h2>
+<p class="section-sub">Please read all instructions carefully before joining the class. Every student must follow these rules.</p>
+<div class="instruct-grid">
+<div class="instruct-card"><div class="shine"></div><h3>🕐 1. Class Timing Instructions</h3><ul><li>Join Zoom class 5 minutes before time.</li><li>If you are late more than 10 minutes, class will be marked absent.</li><li>Inform teacher one day before if you want leave.</li><li>Classes are 5 days a week - Monday to Friday.</li></ul></div>
+<div class="instruct-card"><div class="shine"></div><h3>🧕 2. Dress & Behaviour Instructions</h3><ul><li>Girls must wear Dupatta / Hijab during class.</li><li>Boys must wear Topi / Cap during class.</li><li>Wear clean and proper clothes.</li><li>Talk respectfully to teacher. No shouting or bad words.</li></ul></div>
+<div class="instruct-card"><div class="shine"></div><h3>📖 3. Learning Instructions</h3><ul><li>Keep your Quran, Qaida and notebook ready before class.</li><li>Do your homework daily - Sabaq, Sabqi and Manzil.</li><li>Do not eat or play games during class.</li><li>Repeat after teacher with correct Makhraj.</li></ul></div>
+<div class="instruct-card"><div class="shine"></div><h3>💻 4. Zoom Class Instructions</h3><ul><li>Classes are on Zoom App - Not in browser.</li><li>Keep your camera ON during full class.</li><li>Keep your microphone on mute when teacher is speaking.</li><li>Keep internet stable. Sit in a quiet place.</li></ul></div>
+<div class="instruct-card"><div class="shine"></div><h3>💰 5. Fee Instructions</h3><ul><li>Fee is only Rs.50 to Rs.200 per month.</li><li>Pay fee before 5th of every month.</li><li>If fee is late, class will be paused.</li><li>Fee is non-refundable after trial class.</li></ul></div>
+<div class="instruct-card"><div class="shine"></div><h3>👨‍👩‍👧 6. Parent Instructions</h3><ul><li>Parents must check homework daily.</li><li>Parents can join Zoom class anytime.</li><li>Parents will get a progress report every month.</li><li>For any problem, message on WhatsApp - PUT YOUR NUMBER HERE</li></ul></div>
+</div>
+</section>
+
+<!-- 3 STEPS -->
+<section class="steps">
+<h2 class="section-title">3 Steps To <span>Learn Quran Online</span></h2>
+<p class="section-sub">Easy process - Meet Teacher, Free Trial on Zoom, Start Learning</p>
+<div class="steps-grid">
+<div class="step-card"><div class="shine"></div><div class="step-num">1</div><h3>Meet Qaria Manahil Fatima</h3><p>Learn about your teacher - Qaria Manahil Fatima - for Noorani Qaida, Tajweed, Hifz and Arabic.</p></div>
+<div class="step-card"><div class="shine"></div><div class="step-num">2</div><h3>Free Trial - 30 Minutes on Zoom</h3><p>Use your 30 minute free Zoom class to meet your teacher. No credit card required.</p></div>
+<div class="step-card"><div class="shine"></div><div class="step-num">3</div><h3>Start Learning on Zoom</h3><p>Connect with Qaria Manahil Fatima for one-to-one online Quran classes on Zoom App.</p></div>
+</div>
+</section>
+
+<!-- ONLY ONE TEACHER - MANAHIL FATIMA -->
+<section class="tutors" id="teacher">
+<h2 class="section-title">Your <span>Teacher</span></h2>
+<p class="section-sub">Only One Teacher - Qaria Manahil Fatima 🧕 - In Full Hijab / Dupatta - Verified Madrasa Teacher</p>
+<div class="teacher-one"><div class="shine"></div>
+<div class="teacher-one-left">
+<div class="teacher-avatar-big">🧕</div>
+<h3 style="color:white;font-size:26px">Qaria Manahil Fatima</h3>
+<p style="color:#ffd700;font-weight:800">Female Teacher - Full Hijab + Dupatta</p>
+<span style="background:#ffd700;color:#0b3d1a;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:900">✔ VERIFIED MADRASA TEACHER</span>
+<p style="color:white;margin-top:14px;font-size:14px">⭐ 4.9 Rating<br>Taught: 500+ Students<br>Experience: 8 Years</p>
+</div>
+<div class="teacher-one-right">
+<h3>Qaria Manahil Fatima</h3>
+<p><b>Assalam-o-Alaikum!</b> I am Qaria Manahil Fatima. Certified Hafiza-e-Quran and Tajweed Teacher. I teach in full Hijab + Dupatta. I teach children, beginners, sisters and adults with love, patience and care.</p>
+<p><b>What You Can Learn With Me:</b> Noorani Qaida, Nazra Quran, Tajweed, Hifz, Namaz, Dua, Kalma, Arabic, Islamic Studies</p>
+<p><b>Languages:</b> Urdu, English, Arabic</p>
+<p><b>Education:</b> Hafiza-e-Quran, Tajweed Ijazah, Islamic Studies</p>
+<div class="tutor-meta"><span>⭐ 4.9 (350 Reviews)</span><span>Taught: 500+ Students</span><span>8 Years Exp</span></div>
+<p class="price">Fee: Rs. 50 to Rs. 200 / Month</p>
+<button class="btn-small" onclick="addToCart('Qaria Manahil Fatima')">Book Free Trial on Zoom <span class="shine"></span></button>
+<button class="btn-small btn-gold2" onclick="addToCart('Qaria Manahil Fatima')">Message Teacher</button>
+</div>
+</div>
+</section>
+
+
+<!-- ZOOM CLASS - NOT BROWSER -->
+<section class="zoom" id="zoom"><div class="shine"></div>
+<div class="zoom-box">
+<h2>💻 Zoom Class - Not In Browser</h2>
+<p>All classes are held on <b>Zoom App</b> - Not in browser. Download Zoom App, enter Meeting ID and join your class.</p>
+<div class="zoom-grid">
+<div><h3>📥 Step 1 - Download Zoom</h3><p>Download Zoom App on Mobile or Laptop from Play Store / App Store.</p></div>
+<div><h3>🔑 Step 2 - Enter Meeting ID</h3><p>After admission, we will send you Zoom Meeting ID and Password on WhatsApp.</p></div>
+<div><h3>🎥 Step 3 - Join Class</h3><p>Click Join, turn ON camera, and start learning with your teacher on Zoom.</p></div>
+</div>
+<div class="zoom-link">Zoom Meeting ID: <span>PUT YOUR ZOOM ID HERE</span> &nbsp; | &nbsp; Password: <span>PUT YOUR ZOOM PASSWORD HERE</span> &nbsp; | &nbsp; Download: <span>zoom.us/download</span></div>
+<p style="margin-top:16px;font-weight:800;color:#0b6e2f">Note: Please install Zoom App before your Free Trial Class. Classes do NOT work in browser - Only in Zoom App.</p>
+</div>
+</section>
+
+<!-- COURSES -->
+<section class="courses" id="courses">
+<h2 class="section-title">Our <span>Courses</span></h2>
+<p class="section-sub">All Courses By Qaria Manahil Fatima - For Kids, Beginners and Adults</p>
+<div class="course-grid">
+<div class="course-card"><div class="shine"></div><div style="font-size:40px">📖</div><h3>Noorani Qaida</h3><p>Arabic letters, joining, harakaat - For beginners and kids. <b>Fee Rs. 50</b></p></div>
+<div class="course-card"><div class="shine"></div><div style="font-size:40px">📖</div><h3>Nazra Quran</h3><p>Quran reading with fluency. Qaida to Quran. <b>Fee Rs. 100</b></p></div>
+<div class="course-card"><div class="shine"></div><div style="font-size:40px">🎙️</div><h3>Tajweed</h3><p>Correct Makhraj, Qalqala, Ghunna, Madd. <b>Fee Rs. 150-200</b></p></div>
+<div class="course-card"><div class="shine"></div><div style="font-size:40px">🌙</div><h3>Hifz-e-Quran</h3><p>Full Quran memorization with revision plan. <b>Fee Rs. 200</b></p></div>
+<div class="course-card"><div class="shine"></div><div style="font-size:40px">🕌</div><h3>Namaz and Dua</h3><p>Wuzu, Namaz, 6 Kalma, Daily Dua. <b>Fee Rs. 50</b></p></div>
+<div class="course-card"><div class="shine"></div><div style="font-size:40px">📚</div><h3>Arabic and Tarjuma</h3><p>Understand Quran in Arabic + Tarjuma. <b>Fee Rs. 200</b></p></div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+<h2 class="section-title">Select Your <span>Plan</span></h2>
+<p class="section-sub">Fee Only Rs.50 to Rs.200 - No Hidden Charges - 30 Minutes Free Trial on Zoom - With Qaria Manahil Fatima</p>
+<div class="price-grid">
+<div class="price-card"><div class="shine"></div><h3>Basic - Qaida / Nazra</h3><div class="big">Rs. 50 - 100</div><p>✔ 30 Min Daily<br>✔ 5 Days / Week<br>✔ 1-to-1 Zoom Class<br>✔ With Qaria Manahil Fatima<br>✔ Homework + Report</p><br><button class="btn-small" onclick="addToCart('Basic Plan')">Choose Basic</button></div>
+<div class="price-card popular"><div class="shine"></div><h3>⭐ Popular - Tajweed / Hifz</h3><div class="big">Rs. 150 - 200</div><p>✔ 45 Min Daily<br>✔ 5-6 Days / Week<br>✔ 1-to-1 Zoom Class<br>✔ With Qaria Manahil Fatima<br>✔ Parental Monitoring<br>✔ Monthly Progress Report</p><br><button class="btn-small" onclick="addToCart('Popular Plan')">Choose Popular <span class="shine"></span></button></div>
+<div class="price-card"><div class="shine"></div><h3>Family - 2 Kids</h3><div class="big">Rs. 200</div><p>✔ 2 Kids - Same Family<br>✔ 30 Min Each<br>✔ With Qaria Manahil Fatima<br>✔ Discount Price<br>✔ 1 Report For Both</p><br><button class="btn-small" onclick="addToCart('Family Plan')">Choose Family</button></div>
+</div>
+</section>
+
+<!-- ADMISSION -->
+<section class="custom" id="admission"><div class="shine"></div>
+<div class="custom-box">
+<h2>📖 Get Your 30 Minutes FREE Trial On Zoom 📖</h2>
+<p>First Free Trial on Zoom with Qaria Manahil Fatima, then confirm admission. No credit card required.</p>
+<form class="custom-form" onsubmit="event.preventDefault(); sendToWhatsApp();">
+<input id="w-name" type="text" placeholder="Student Name" required>
+<input id="w-parent" type="text" placeholder="Parent Name" required>
+<input id="w-phone" type="tel" placeholder="Your WhatsApp Number" required>
+<select id="w-course" required><option value="">What Do You Want To Learn?</option><option>Noorani Qaida - Rs.50</option><option>Nazra Quran - Rs.100</option><option>Tajweed - Rs.150-200</option><option>Hifz - Rs.200</option><option>Arabic - Rs.200</option><option>Namaz and Dua - Rs.50</option></select>
+<select id="w-tutor" required><option value="">Select Teacher</option><option selected>Qaria Manahil Fatima - In Hijab / Dupatta</option></select>
+<select required><option value="">Your Country / Time Zone</option><option>Pakistan - Asia/Karachi</option><option>UK - London</option><option>USA - New York</option><option>Canada - Toronto</option><option>Australia - Sydney</option><option>UAE - Dubai</option></select>
+<button type="submit">Send On WhatsApp - Get Free Trial 📱 <span class="shine"></span></button>
+</form>
+<p style="margin-top:15px;font-weight:800;color:#ff0000">WhatsApp: PUT YOUR NUMBER HERE - Message us, we will send Zoom ID and Password!</p>
+</div>
+</section>
+
+<!-- ADMISSION - WHATSAPP -->
+<section class="custom" id="admission">
+<div class="custom-box">
+<h2>📖 Get Your 30 Minutes FREE Trial On Zoom 📖</h2>
+
+<form class="custom-form" onsubmit="event.preventDefault(); sendToWhatsApp();">
+<input id="w-name" type="text" placeholder="Student Name" required>
+<input id="w-parent" type="text" placeholder="Parent Name" required>
+<input id="w-phone" type="tel" placeholder="Your WhatsApp Number" required>
+
+<select id="w-course" required>
+<option>Noorani Qaida - Rs.50</option>
+<option>Nazra Quran - Rs.100</option>
+<option>Tajweed - Rs.150-200</option>
+<option>Hifz - Rs.200</option>
+</select>
+
+<button type="submit">Send On WhatsApp - Get Free Trial 📱</button>
+</form>
+
+</div>
+</section>
+
+<section class="reviews">
+<h2 class="section-title">What Parents <span>Say</span></h2>
+<div class="review-grid">
+<div class="review-card"><div class="shine"></div><p>⭐⭐⭐⭐⭐</p><p>"Qaria Manahil Fatima teaches in Hijab with love. My daughter completed Nazra in 3 months."</p><h4>- Ayesha K. - UK</h4></div>
+<div class="review-card"><div class="shine"></div><p>⭐⭐⭐⭐⭐</p><p>"Zoom class is very easy. My son loves learning with Qaria Manahil Fatima."</p><h4>- Fatima S. - USA</h4></div>
+<div class="review-card"><div class="shine"></div><p>⭐⭐⭐⭐⭐</p><p>"Madrasa instructions are clear. Fee is only Rs.200. Very good system."</p><h4>- Hamza A. - Canada</h4></div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2 class="section-title">Contact Us</h2>
+<div class="contact-flex">
+<form class="contact-form" onsubmit="event.preventDefault(); sendContactToWhatsApp();">
+<input id="c-name" type="text" placeholder="Full Name" required>
+<input id="c-email" type="email" placeholder="Email Address" required>
+<input id="c-phone" type="tel" placeholder="Phone / WhatsApp" required>
+<select required><option value="">Select Course</option><option>Qaida / Nazra</option><option>Tajweed</option><option>Hifz</option><option>Arabic</option><option>Namaz and Dua</option></select>
+<textarea id="c-msg" placeholder="Your Message - e.g. I want Free Trial for my 7 year old daughter" rows="4" required></textarea>
+<button type="submit">Send Message On WhatsApp 📱 <span class="shine"></span></button>
+</form>
+<div class="contact-info">
+<h3>Manahil's Madrasa</h3>
+<p><b>Teacher:</b> Qaria Manahil Fatima - In Hijab / Dupatta</p>
+<p><b>Location:</b>majeed s.r.e dalmiya satudium road karachi </p>
+<p><b>Zoom Classes:</b> On Zoom App - Not In Browser</p>
+<p><b>Timing:</b> 24 Hours - Flexible - Your Time Zone</p>
+<p><b>Phone / WhatsApp:</b> 03362120012</p>
+<p><b>Email:</b> manahilfatima9882@gmail.com</p>
+<p><b>Fee:</b> ONLY Rs. 50 to Rs. 200</p>
+<p><b>Free Trial:</b> 30 Minutes </p>
+</div>
+</div>
+</section>
+
+<footer><div class="shine"></div>
+<h3>📖 MANAHIL'S MADRASA 🌙</h3>
+<p>Learn Quran Online With Qaria Manahil Fatima - Quran Classes for Kids, Beginners and Adults - On Zoom</p>
+<div class="footer-links"><a href="#home">Home</a> | <a href="#about">About Us</a> | <a href="#instructions">Madrasa Instructions</a> | <a href="#teacher">Teacher</a> | <a href="#location">Location</a> | <a href="#admission">Admission</a></div>
+<p>Facebook | Instagram | WhatsApp | YouTube</p>
+<p>© 2026 Manahil's Madrasa - Qaria Manahil Fatima. All Rights Reserved. JazakAllah Khair</p>
+</footer>
+
+<div id="toast"></div>
+<script>
+// ===== APNA NUMBER YAHAN LIKHO - BLANK HAI =====
+// Example: Pakistan 0300-1234567 likhna hai to 923001234567 likho (0 hata kar 92 lagao)
+let MY_WHATSAPP_NUMBER = ""; // <-- YAHAN APNA NUMBER LIKHO, JAISE "923001234567"
+
+function sendToWhatsApp(){
+  if(!MY_WHATSAPP_NUMBER){ alert("Please add your WhatsApp number in code first - MY_WHATSAPP_NUMBER me apna number likho"); return; }
+  let name = document.getElementById('w-name').value;
+  let parent = document.getElementById('w-parent').value;
+  let phone = document.getElementById('w-phone').value;
+  let course = document.getElementById('w-course').value;
+  let tutor = document.getElementById('w-tutor').value;
+  let msg = "Assalam-o-Alaikum! New Admission - Manahil's Madrasa%0A%0AStudent Name: " + name + "%0AParent Name: " + parent + "%0AStudent WhatsApp: " + phone + "%0ACourse: " + course + "%0ATeacher: " + tutor + "%0A%0APlease send me Zoom ID for Free Trial Class. JazakAllah!";
+  window.open("https://wa.me/" + MY_WHATSAPP_NUMBER + "?text=" + msg, "_blank");
+  showToast("WhatsApp Open Ho Gaya - Send Dabao!");
+}
+function sendContactToWhatsApp(){
+  if(!MY_WHATSAPP_NUMBER){ alert("Please add your WhatsApp number in code first"); return; }
+  let name = document.getElementById('c-name').value;
+  let email = document.getElementById('c-email').value;
+  let phone = document.getElementById('c-phone').value;
+  let msgText = document.getElementById('c-msg').value;
+  let msg = "New Message - Manahil's Madrasa%0A%0AName: " + name + "%0AEmail: " + email + "%0APhone: " + phone + "%0AMessage: " + msgText;
+  window.open("https://wa.me/" + MY_WHATSAPP_NUMBER + "?text=" + msg, "_blank");
+  showToast("WhatsApp Open Ho Gaya - Send Dabao!");
+}
+let cart=0, cartItems=[];
+function addToCart(name){cart++;cartItems.push(name);showToast(name+" Booked - Free Trial On Zoom! JazakAllah!");}
+function showCart(){showToast("Click 'Book Free Trial' On Any Tutor - 30 Min Free On Zoom!");}
+function showToast(msg){let t=document.getElementById('toast');t.innerText=msg;t.style.display='block';setTimeout(()=>{t.style.display='none';},3500);}
+let MY_WHATSAPP_NUMBER = "03362120012";
+</script>
+</body>
+</html>

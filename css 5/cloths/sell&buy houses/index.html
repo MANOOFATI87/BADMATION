@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Homes Pakistan - 20 Houses</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Arial,sans-serif; }
+body { background:#F9F3E3; } a { text-decoration:none; }
+.navbar { display:flex; justify-content:space-between; align-items:center; background:linear-gradient(90deg,#0F2B1A,#1E4D2B); padding:15px 30px; position:sticky; top:0; z-index:100; }
+.logo { font-size:26px; font-weight:900; color:white; } .logo span { color:#FFD700; text-shadow:0 0 12px #FFD700; }
+.nav-links a { color:#fff; margin:0 10px; font-weight:600; }
+.btn-order { background:linear-gradient(45deg,#FFD700,#FFA500); color:#111; padding:10px 20px; border-radius:30px; font-weight:800; }
+.hero { height:380px; background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400'); background-size:cover; background-position:center; display:flex; align-items:center; justify-content:center; text-align:center; }
+.hero h1 { font-size:48px; color:white; } .hero h1 span { color:#FFD700; } .hero p { color:#eee; margin:10px 0 20px; }
+.btn-primary { background:#1E4D2B; color:white; padding:12px 25px; border-radius:30px; font-weight:800; border:2px solid #FFD700; display:inline-block; }
+.properties { padding:45px 18px; }
+.section-title { text-align:center; font-size:32px; color:#1E3A1E; } .section-subtitle { text-align:center; color:#777; margin:8px 0 30px; }
+.property-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.property-card { background:white; border-radius:18px; overflow:hidden; box-shadow:0 8px 25px rgba(0,0,0,0.12); transition:0.3s; }
+.property-card:hover { transform:translateY(-6px); }
+.property-card img { width:100%; height:230px; object-fit:cover; }
+.info { padding:16px; } .info h3 { font-size:17px; } .info p { color:#777; font-size:13px; margin:6px 0; }
+.price { font-size:21px; font-weight:900; color:#1E4D2B; margin:8px 0; }
+.btn-card { width:100%; background:#1E4D2B; color:white; border:none; padding:12px; border-radius:10px; font-weight:800; cursor:pointer; }
+.btn-card:hover { background:#FFD700; color:#111; }
+.modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:999; overflow-y:auto; padding:15px; }
+.modal-box { background:white; max-width:900px; margin:15px auto; border-radius:20px; overflow:hidden; }
+.close-btn { float:right; background:#e50914; color:white; border:none; width:40px; height:40px; border-radius:50%; font-size:20px; cursor:pointer; margin:10px; }
+.modal-content { padding:0 22px 22px; }
+.modal-content h2 { font-size:24px; color:#1E3A1E; } .modal-content h3 { color:#C9A227; margin:8px 0; }
+.detail-box { background:#F9F3E3; padding:15px; border-radius:12px; margin:12px 0; line-height:2; font-size:15px; }
+.detail-box b { color:#1E4D2B; }
+.room-title { background:#1E4D2B; color:white; padding:10px 15px; border-radius:10px; margin:22px 0 10px; font-size:18px; }
+.room-title.gold { background:linear-gradient(45deg,#C9A227,#FFD700); color:#111; }
+.pic-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.pic-grid img { width:100%; height:180px; object-fit:cover; border-radius:12px; }
+.pic-label { text-align:center; font-size:12px; font-weight:700; color:#555; margin-top:2px; }
+.buy-btn { width:100%; background:linear-gradient(45deg,#FFD700,#FFA500); border:none; padding:14px; border-radius:12px; font-weight:900; font-size:16px; cursor:pointer; margin-top:15px; }
+.footer { background:#0A1F10; color:#bbb; text-align:center; padding:25px; } .footer h3 { color:white; } .footer h3 span { color:#FFD700; }
+@media (max-width:768px){ .navbar{flex-direction:column; gap:10px;} .hero h1{font-size:32px;} .property-grid{grid-template-columns:1fr;} .pic-grid{grid-template-columns:1fr;} }
+@media (min-width:769px) and (max-width:1024px){ .property-grid{grid-template-columns:repeat(2,1fr);} }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">🏡 Dream <span>Homes</span> Pakistan</div>
+  <nav class="nav-links"><a href="#houses">Houses</a><a href="#contact">Contact</a></nav>
+  <a href="#houses" class="btn-order">Buy Now 🏡</a>
+</header>
+
+<section class="hero">
+  <div><h1>Welcome to <span>Dream Homes</span></h1><p>20 Houses - Har Ghar Ki Full Details + Bedroom / Bathroom / Garage Pics</p><a href="#houses" class="btn-primary">Explore 20 Houses</a></div>
+</section>
+
+<section class="properties" id="houses">
+<h2 class="section-title">🏡 20 Houses For Sale - Full Details</h2>
+<p class="section-subtitle">Kisi bhi ghar ke View Details pe click karo - andar ki saari pics dikhengi</p>
+<div class="property-grid" id="houseGrid"></div>
+</section>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closeModal()">✕</button>
+    <div class="modal-content" style="padding-top:50px;">
+      <h2 id="mTitle"></h2>
+      <h3 id="mPrice"></h3>
+      <div class="detail-box" id="mDetails"></div>
+      <p id="mDesc" style="color:#555; line-height:1.7;"></p>
+      <div id="mRooms"></div>
+      <button class="buy-btn" onclick="alert('Shukriya! Hum aap se jald rabta karenge - Dream Homes')">📞 Call / Buy This House</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer" id="contact"><h3>🏡 Dream <span>Homes</span> Pakistan</h3><p>📍 DHA Phase 4, Lahore | 📞 0300-1234567 | ✉️ info@dreamhomes.pk</p><p>© 2026 Dream Homes Pakistan</p></footer>
+
+<script>
+// ===== PICS POOL =====
+const BED = ["https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=600","https://images.unsplash.com/photo-1617325247661-675ab4b64ae2?w=600","https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=600","https://images.unsplash.com/photo-1595526051245-4506e0005bd0?w=600","https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600","https://images.unsplash.com/photo-1618220179428-22790b461013?w=600","https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600"];
+const BATH = ["https://images.unsplash.com/photo-1620626011761-996317b8d101?w=600","https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600","https://images.unsplash.com/photo-1629079447777-1e605162dc8b?w=600","https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600","https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=600","https://images.unsplash.com/photo-1584622781564-1d987f7333c1?w=600","https://images.unsplash.com/photo-1620626011761-996317b8d101?w=600","https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600"];
+const GARAGE = ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600","https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600","https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600","https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600","https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600"];
+const HOUSE_MAIN = ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800","https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800","https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800","https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800","https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800","https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800","https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800","https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800","https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800","https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800","https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800","https://images.unsplash.com/photo-1600573472592-401b489a3cdc?w=800","https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800","https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800","https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=800","https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=800","https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=800","https://images.unsplash.com/photo-1592595896551-12b371d546d5?w=800","https://images.unsplash.com/photo-1600047509358-9dc75507daeb?w=800"];
+
+// ===== 20 HOUSES FULL DETAILS =====
+const raw = [
+  [1,"Luxury Modern Bangla - DHA Lahore","DHA Phase 6, Lahore","Rs. 8.5 Crore",5,6,"1 Kanal",3,"DHA ka sab se khubsurat bangla. Imported fitting, bara lawn, pool aur solar system."],
+  [2,"Family House - Bahria Karachi","Bahria Town, Karachi","Rs. 3.2 Crore",4,4,"10 Marla",2,"Park facing family house. Masjid, school aur market bilkul paas."],
+  [3,"Jungle Villa - Bani Gala Islamabad","Bani Gala, Islamabad","Rs. 12 Crore",6,7,"2 Kanal",4,"Nature ke beech villa. Margalla view, pool aur bara garden."],
+  [4,"Cozy House - Johar Town Lahore","Johar Town, Lahore","Rs. 1.45 Crore",3,3,"5 Marla",1,"Choti family ke liye best budget house. School ke paas, ready to move."],
+  [5,"Designer House - DHA 9 Lahore","DHA Phase 9, Lahore","Rs. 4.8 Crore",5,5,"10 Marla",2,"Brand new designer house. Italian tiles, smart home, modern kitchen."],
+  [6,"Royal Farmhouse - Bedian Road","Bedian Road, Lahore","Rs. 18 Crore",7,8,"4 Kanal",5,"Royal farmhouse, 4 kanal garden, pool, servant quarter."],
+  [7,"Spanish Bangla - DHA Karachi","DHA Phase 5, Karachi","Rs. 9.5 Crore",5,6,"1 Kanal",3,"Spanish design bangla, sea view, lift, luxury interior."],
+  [8,"Classic House - Model Town Lahore","Model Town, Lahore","Rs. 2.9 Crore",4,4,"10 Marla",2,"Classic strong construction, bara lawn, well maintained."],
+  [9,"Modern Villa - Bahria Islamabad","Bahria Town, Islamabad","Rs. 3.6 Crore",4,5,"10 Marla",2,"New villa, CCTV, gated society, park facing."],
+  [10,"White Bangla - Gulberg Lahore","Gulberg 3, Lahore","Rs. 11 Crore",6,6,"1 Kanal",3,"White theme luxury bangla, main road pe, commercial ke paas."],
+  [11,"Corner House - Valencia Lahore","Valencia Town, Lahore","Rs. 3.1 Crore",4,4,"10 Marla",2,"Corner house, 2 side open, airy, park facing."],
+  [12,"Luxury House - DHA 7 Karachi","DHA Phase 7, Karachi","Rs. 7.2 Crore",5,6,"500 Sq Yard",3,"Modern kitchen, basement, lift, luxury finishing."],
+  [13,"Green House - F-11 Islamabad","F-11, Islamabad","Rs. 9.8 Crore",5,5,"1 Kanal",2,"Greenery, Margalla view, peaceful area, best for family."],
+  [14,"Budget House - Scheme 33 Karachi","Scheme 33, Karachi","Rs. 95 Lakh",3,2,"5 Marla",1,"Budget me best house, ready to move, koi kaam nahi."],
+  [15,"Royal Bangla - E-11 Islamabad","E-11, Islamabad","Rs. 14 Crore",6,7,"1 Kanal",3,"Royal look, pool, home theatre, luxury living."],
+  [16,"Old Style Kothi - Cantt Lahore","Lahore Cantt","Rs. 6.5 Crore",4,4,"1 Kanal",2,"Army area, secure, big garden, strong construction."],
+  [17,"Mini Bangla - Wapda Town Lahore","Wapda Town, Lahore","Rs. 2.75 Crore",5,5,"10 Marla",2,"2 unit house, rent income bhi aayegi, solid construction."],
+  [18,"Duplex House - Bahria Lahore","Bahria Town, Lahore","Rs. 3.4 Crore",4,4,"10 Marla",2,"Duplex, modern, school aur park ke paas."],
+  [19,"Sea View Bangla - Clifton Karachi","Clifton, Karachi","Rs. 6.8 Crore",4,5,"500 Sq Yard",2,"Sea view, lift, gym, 24/7 security, luxury."],
+  [20,"Dream Farmhouse - Murree Road","Murree Road","Rs. 7.5 Crore",5,5,"2 Kanal",3,"Thandi hawa, pine trees, holiday home ke liye best farmhouse."]
+];
+
+const houses = raw.map(r => {
+  const bedCount=r[4], bathCount=r[5], garCount=r[7];
+  return {
+    id:r[0], title:r[0]+". "+r[1], location:r[2], price:r[3],
+    bed:bedCount+" Bedrooms", bath:bathCount+" Bathrooms", area:r[6], garage:garCount+" Car Garage",
+    bedN:bedCount, bathN:bathCount, garN:garCount,
+    desc:r[8], facilities:"Gas, Pani, Bijli, CCTV, Gated, Near School & Market",
+    main: HOUSE_MAIN[r[0]-1],
+    bedrooms: Array.from({length:bedCount},(_,i)=>({label:`Bedroom ${i+1} ${i===0?'- Master Bedroom':''}`, img:BED[i%BED.length]})),
+    bathrooms: Array.from({length:bathCount},(_,i)=>({label:`Bathroom ${i+1} ${i===0?'- Master Bathroom':''}`, img:BATH[i%BATH.length]})),
+    garagePics: Array.from({length:garCount},(_,i)=>({label:`Garage - Car ${i+1} Parking`, img:GARAGE[i%GARAGE.length]})),
+    extra: [{label:"Living Room", img:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600"}, {label:"Kitchen", img:"https://images.unsplash.com/photo-1556912167-f556f1f39fdf?w=600"}, {label:"Front / Lawn View", img:HOUSE_MAIN[r[0]-1]}]
+  };
+});
+
+document.getElementById('houseGrid').innerHTML = houses.map(h => `
+  <div class="property-card">
+    <img src="${h.main}">
+    <div class="info"><h3>${h.title}</h3><p>📍 ${h.location}</p><div class="price">${h.price}</div><p>${h.bed} | ${h.bath} | ${h.area}</p><p>🚗 ${h.garage}</p><button class="btn-card" onclick="openModal(${h.id})">View Details →</button></div>
+  </div>
+`).join('');
+
+function makeSection(title, arr){
+  return `<div class="room-title">${title}</div><div class="pic-grid">${arr.map(p=>`<div><img src="${p.img}"><div class="pic-label">${p.label}</div></div>`).join('')}</div>`;
+}
+function openModal(id){
+  const h = houses.find(x=>x.id===id);
+  document.getElementById('mTitle').innerText = h.title;
+  document.getElementById('mPrice').innerText = h.price;
+  document.getElementById('mDesc').innerText = h.desc;
+  document.getElementById('mDetails').innerHTML = `📍 <b>Location:</b> ${h.location}<br>🛏️ <b>Bedrooms:</b> ${h.bed}<br>🛁 <b>Bathrooms:</b> ${h.bath}<br>📐 <b>Area:</b> ${h.area}<br>🚗 <b>Garage:</b> ${h.garage}<br>✨ <b>Facilities:</b> ${h.facilities}<br>💰 <b>Price:</b> ${h.price}`;
+  document.getElementById('mRooms').innerHTML =
+    makeSection(`🛏️ ${h.bed} - Bedroom Pics (${h.bedN} Pics)`, h.bedrooms) +
+    makeSection(`🛁 ${h.bath} - Bathroom Pics (${h.bathN} Pics)`, h.bathrooms) +
+    makeSection(`🚗 ${h.garage} - Garage Pics (${h.garN} Pics)`, h.garagePics) +
+    makeSection(`🏠 Living / Kitchen / Front Pics`, h.extra);
+  document.getElementById('modal').style.display='block';
+}
+function closeModal(){ document.getElementById('modal').style.display='none'; }
+window.onclick = function(e){ if(e.target.id==='modal') closeModal(); }
+</script>
+</body>
+</html>
